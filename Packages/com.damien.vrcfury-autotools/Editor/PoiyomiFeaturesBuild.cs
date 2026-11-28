@@ -56,7 +56,7 @@ namespace VRCFuryAutoTools {
         /// <summary>Warnings for the inspector: no material with the feature, feature switched off, properties not marked Animated.</summary>
         public static List<string> Problems(PoiyomiFeature c, Transform avatar) {
             var materials = Targets(c, avatar).Select(t => t.material).Distinct().ToList();
-            if (materials.Count == 0) return new List<string> { $"No material on this avatar has Poiyomi's {c.Label}. Nothing is added at build." };
+            if (materials.Count == 0) return new List<string> { $"No material on this avatar has {c.Label}. Nothing is added at build." };
 
             var problems = new List<string>();
             var off = materials.Where(m => c.EnableProperty != null && m.HasProperty(c.EnableProperty) && m.GetFloat(c.EnableProperty) == 0)
@@ -65,7 +65,9 @@ namespace VRCFuryAutoTools {
                 problems.Add($"{c.Label} is switched off on these materials, so locking leaves it out and the toggle does nothing there. "
                     + "Switch it on in the material if it should work there too:\n" + string.Join("\n", off));
 
-            var notAnimated = materials.Select(m => (m, missing: Properties(c)
+            // only Poiyomi locks materials (locked shaders are "Hidden/Locked/.poiyomi/..."); lilToon properties stay live
+            var notAnimated = materials.Where(m => m.shader.name.IndexOf("poiyomi", StringComparison.OrdinalIgnoreCase) >= 0)
+                .Select(m => (m, missing: Properties(c)
                     .Where(p => Has(m, p) && m.GetTag(p + "Animated", false) == "" && !StaysLive(m.shader, p))
                     .Select(p => Description(m.shader, p)).ToList()))
                 .Where(x => x.missing.Count > 0)

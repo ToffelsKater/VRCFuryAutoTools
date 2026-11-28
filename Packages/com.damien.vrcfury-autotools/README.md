@@ -92,8 +92,8 @@ and Android uploads use the constraints by themselves. Your original avatar is n
 
 ### Poiyomi Shader Feature Toggles
 Four components, one per Poiyomi feature: **Poiyomi LTCGI**, **Poiyomi Contact Shadows**, **Poiyomi SSAO** and
-**Poiyomi Light Data**. Put one on your avatar and at upload it adds a menu folder `Shader/<Feature>` with a **Toggle**
-and an **Intensity** radial. Light Data has no Toggle, only **Min Brightness** and **Grayscale Lighting** radials. They change the
+**Light Data (Poiyomi, lilToon)**. Put one on your avatar and at upload it adds a menu folder `Shader/<Feature>` with a **Toggle**
+and an **Intensity** radial. Light Data has no Toggle, only **Min Brightness** and **Grayscale Lighting** radials, and it works on lilToon materials too (Lower brightness limit and Monochrome Lighting). They change the
 feature on every material of the avatar that has it. Set the highest intensity and the starting values on the
 component. Poiyomi bakes properties in when it locks a material, so the component warns you about every property that
 isn't marked **Animated (when locked)** and every material that has the feature switched off.
