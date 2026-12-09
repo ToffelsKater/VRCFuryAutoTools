@@ -151,7 +151,8 @@ namespace VRCFuryAutoTools {
 
         public bool OnPreprocessAvatar(GameObject avatar) {
             var all = avatar.GetComponentsInChildren<MeshDecimator>(true);
-            if (all.Length == 0) return true;
+            // the clipping check maps body vertices by index, so its build keeps the full meshes
+            if (all.Length == 0 || ClippingFixerBuild.Running != null) return true;
             AssetDatabase.DeleteAsset(MeshDecimatorBuild.Folder); // the meshes of the build before
             MeshDecimatorBuild.ReducedTo.Clear();
             foreach (var c in all) MeshDecimatorBuild.Apply(c);

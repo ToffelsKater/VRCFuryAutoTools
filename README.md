@@ -83,6 +83,42 @@ component and your original meshes are never changed. Link the outfit with a VRC
 fitter runs before it. The outfit's bone names need to match your avatar's (differences in case, `_`, `.` and
 left/right spelling are fine).
 
+Switch **Edit fit** to **Physics** to treat the outfit as cloth. **Grab** drags it, so you can lift a hem, pull the
+pants down or push a sleeve up: the rest of the outfit follows, slides over your body and stays where you let go.
+**Pin** holds parts in place, **Delete** hides parts you don't want, and **Push / Pull** and **Smooth** work as in
+paint mode. All tools mirror left and right. The **Physics** settings on the component tune the fabric: **Shrink**
+pulls it tighter onto the body or lets it hang looser, and there are **Elasticity**, **Bend Stiffness**, **Shape
+Memory**, **Friction** and **Gravity**. **Self Collision** keeps folded fabric from passing through itself. Meshes
+inside each other stay layered, so a hoodie stays over the shirt. Nothing is used for upload until you **Save**:
+- **Replace** uploads the outfit in this shape instead of the automatic fit, without the deleted parts.
+- **Toggle** and **Slider** add the shape as a blendshape on the outfit, with a menu toggle or slider. It goes under
+  the Automatic Outfit Toggle Creator's menu if the outfit has one, else under Outfits/&lt;outfit&gt;.
+
+Saved shapes are listed in the inspector. One is marked out of date, and left out, if its mesh changes. Big outfits
+simulate slower (a 16,000 vertex outfit runs at about 15 frames a second); lower **Quality** to speed it up.
+Under **Upload**, **Weights: Repaint** gives the outfit your body's skin weights where it touches the body, so moved
+fabric bends with you. **Repaint Used Bones Only** keeps it on the bones it was already weighted to. **Copy Shape
+Keys** copies your body's blendshapes onto the outfit, so it follows body sliders and toggles that set them.
+**Add Detail** (on by default) adds vertices where the outfit is too coarse to wrap the body, like a few big triangles
+over a large breast that cut into it. Only those triangles are split, so paint and saved shapes stay where they were.
+
+### Movement Clipping Fixer
+Clothes that look fine standing still often clip when you move: the elbow comes through the sleeve, the hips through the
+skirt when you sit. Put this on an outfit and click **Find clipping**. It builds a copy of your avatar the way an upload
+does, moves it through 17 poses (arms up and down, elbows bent, bending, twisting, sitting, squatting, stepping) and
+finds every place where your body comes out through the outfit. For each mesh of the outfit it then works out how far
+the body under it has to move in, and shows how much clipping is left with that fix. **Show shrink** colors the body by
+how far it moves in. When you upload, your body gets one shrink blendshape per outfit mesh. If the Automatic Outfit
+Toggle Creator makes the toggles, each shrink turns on with its mesh. If the outfit is always worn, tick **Always On**.
+If you made your own toggles, add the blendshape named in the inspector to them. Works on outfits made for your avatar
+too, and runs after the Automatic Outfit Fitter if you use both. Furry avatars: raise **Extra Shrink** to 0.05 or more
+so the fur goes under the clothes. Click Find clipping again after you change the outfit, its fit or the body.
+It checks the body against the outfit, not one outfit layer against another (a hoodie over a shirt), and bones that
+constraints move, like the fake legs of digitigrade avatars, stay still while it poses the avatar; the inspector warns
+you when that happens. Small separate pieces of the body mesh, like piercings or a separate tail, are left alone, and so
+are spots that would have to move in further than the body is thick there, like a fold at a bent joint; the inspector
+counts those. See-through fabric shows the shrunk body under it.
+
 ### Automatic Digitigrade Legs
 Many avatars with digitigrade legs have two pairs of legs in the armature: the humanoid legs that VRChat's full body
 IK moves, and a fake pair the mesh is weighted to. Put this on your avatar and the fake legs are hooked up to the real

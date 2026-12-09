@@ -48,6 +48,7 @@ namespace VRCFuryAutoTools {
                     if (c.saved) toggle.SetSaved();
                     var actions = toggle.GetActions();
                     actions.AddTurnOn(renderer.gameObject);
+                    foreach (var (body, name) in ClippingFixerBuild.ShrinksFor(renderer)) actions.AddBlendshape(name, 100, body);
                     foreach (var a in c.pieceActions.Where(p => p.piece == renderer).SelectMany(p => p.actions))
                         Add(actions, a, avatar.transform);
                 }

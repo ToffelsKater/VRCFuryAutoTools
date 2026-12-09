@@ -14,6 +14,7 @@ namespace VRCFuryAutoTools {
         private static readonly Dictionary<Type, Where> Places = new Dictionary<Type, Where> {
             { typeof(AutoOutfitToggles), Where.OutfitRoot },
             { typeof(OutfitFitter), Where.OutfitRoot },
+            { typeof(ClippingFixer), Where.OutfitRoot },
             { typeof(ZeroWeightBoneRemover), Where.AvatarOrOutfitRoot },
             { typeof(MeshBoneStripper), Where.AvatarOrOutfitRoot },
             { typeof(AutoPhysBoneColliders), Where.AvatarRootOrBone },

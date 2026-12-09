@@ -63,12 +63,14 @@ namespace VRCFuryAutoTools {
         /// <summary>
         /// Copies the avatar, runs the SDK's avatar build hooks on the copy (VRCFury, NDMF, this package, the SDK's own EditorOnly
         /// removal), hands the built copy to <paramref name="read"/> and deletes the copy. Default when a hook stops the build.
+        /// <paramref name="prepare"/> gets the copy before the build, while it is still exactly the original.
         /// </summary>
-        internal static T OnBuiltCopy<T>(GameObject original, Func<GameObject, T> read) {
+        internal static T OnBuiltCopy<T>(GameObject original, Func<GameObject, T> read, Action<GameObject> prepare = null) {
             var clone = Object.Instantiate(original);
             clone.SetActive(true);
             if (original.scene.IsValid() && clone.scene != original.scene) SceneManager.MoveGameObjectToScene(clone, original.scene);
             try {
+                prepare?.Invoke(clone);
                 if (!VRCBuildPipelineCallbacks.OnPreprocessAvatar(clone)) return default;
                 // like the SDK's builder: unregistered constraints give a wrong constraint depth otherwise. Internal to the SDK.
                 RefreshConstraints?.Invoke(null, new object[] { clone.GetComponentsInChildren<VRCConstraintBase>(true) });
